@@ -1,0 +1,188 @@
+// Import Bootstrap
+@import "bootstrap/scss/bootstrap";
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap");
+
+// ==========================
+// Custom variables
+// ==========================
+$primary-color: #6366f1; // Indigo-500
+$secondary-color: #64748b; // Slate-500
+$accent-color: #a855f7; // Purple-500
+$success-color: #22c55e; // Green-500
+$warning-color: #f59e0b; // Amber-500
+$danger-color: #ef4444; // Red-500
+$light-gray: #f1f5f9; // Slate-100
+$dark-gray: #1e293b; // Slate-800
+
+// ==========================
+// Base styles
+// ==========================
+body {
+  font-family: "Space Grotesk", sans-serif;
+  font-optical-sizing: auto;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  color: $dark-gray;
+  line-height: 1.6;
+}
+
+// ==========================
+// Navbar
+// ==========================
+.navbar {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 0 0 20px 20px;
+  padding: 1rem 2rem;
+}
+
+// ==========================
+// Hero Section
+// ==========================
+.hero-section {
+  background: linear-gradient(135deg, $primary-color, $accent-color);
+  color: white;
+  padding: 6rem 0;
+  text-align: center;
+
+  h1 {
+    font-weight: 700;
+    font-size: 2.8rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+
+  .btn {
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// ==========================
+// Cards
+// ==========================
+.card {
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .api-category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: $secondary-color;
+  }
+}
+
+// ==========================
+// Response Viewer
+// ==========================
+.response-viewer {
+  background: #1e1e2f;
+  color: #e2e8f0;
+  border-radius: 16px;
+  padding: 1.2rem;
+  font-family: "Roboto Mono", monospace;
+  overflow-x: auto;
+  max-height: 400px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+// ==========================
+// Method Badges
+// ==========================
+.method-badge {
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+
+  &.get {
+    background: $success-color;
+  }
+  &.post {
+    background: $primary-color;
+  }
+  &.put {
+    background: $warning-color;
+  }
+  &.delete {
+    background: $danger-color;
+  }
+  &.patch {
+    background: $accent-color;
+  }
+}
+
+// ==========================
+// Animations
+// ==========================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+// ==========================
+// Form Controls
+// ==========================
+.form-control,
+.btn {
+  border-radius: 12px;
+}
+
+.form-control:focus,
+.btn:focus {
+  box-shadow: 0 0 0 0.25rem rgba($primary-color, 0.25);
+}
+
+// ==========================
+// Responsive
+// ==========================
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 3rem 1rem;
+
+    h1 {
+      font-size: 2rem;
+    }
+  }
+
+  .card {
+    margin-bottom: 1.5rem;
+  }
+}
